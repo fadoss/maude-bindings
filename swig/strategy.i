@@ -378,7 +378,7 @@ public:
 		 * Get the name of the probabilistic distribution
 		 */
 		const char* getDistributionName() const {
-			return SampleStrategy::getName($self->getDistribution());
+			return SampleStrategy::getSignature($self->getDistribution()).name;
 		}
 
 		/**

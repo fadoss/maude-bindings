@@ -4,9 +4,9 @@
 
 set -xe
 
+AUXFILES_PKG="https://github.com/fadoss/maude-bindings/releases/download/0.1/macos-auxfiles.tar.xz"
 LIBMAUDE_PKG="https://github.com/fadoss/maudesmc/releases/download/latest/libmaude-osx.tar.xz"
 LIBMAUDE_ARM_PKG="https://github.com/fadoss/maudesmc/releases/download/latest/libmaude-osx_arm64.tar.xz"
-YICES_HEADERS_URL="https://raw.githubusercontent.com/SRI-CSL/yices2/Yices-2.6.1/src/include"
 
 #
 ## Install required libraries
@@ -27,22 +27,12 @@ mkdir -p subprojects/maudesmc/installdir/lib
 mv libmaude-pkg/config.h subprojects/maudesmc/build
 mv libmaude-pkg/libmaude.dylib subprojects/maudesmc/installdir/lib
 
-# Download Buddy headers
-wget https://sourceforge.net/projects/buddy/files/latest/download -O buddy.tar.gz
-tar xzvf buddy.tar.gz
+# A prebuilt package with the headers of the libraries (Buddy, Yices2, ceta)
+wget "$AUXFILES_PKG"
+mkdir auxfiles-pkg
+tar -xf $(basename "$AUXFILES_PKG") -C auxfiles-pkg
 
-cd buddy-*
-mv src/bdd.h ../subprojects/maudesmc/build
-cd ..
-
-# Download Yices2 headers
-pushd subprojects/maudesmc/build
-wget 	"$YICES_HEADERS_URL/yices.h" \
-	"$YICES_HEADERS_URL/yices_exit_codes.h" \
-	"$YICES_HEADERS_URL/yices_limits.h" \
-	"$YICES_HEADERS_URL/yices_types.h"
-popd
-
+mv auxfiles-pkg/include/* subprojects/maudesmc/build
 
 #
 ## Install required build tools

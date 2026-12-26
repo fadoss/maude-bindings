@@ -42,7 +42,7 @@ refversion=cp311-cp311
 #
 ## Build for each Python version
 
-versions=(cp310-cp310 cp311-cp311 cp312-cp312 cp313-cp313 cp314-cp314)
+versions=(cp311-cp311 cp312-cp312 cp313-cp313 cp314-cp314 cp315-cp315)
 
 for version in "${versions[@]}"; do
 	/opt/python/${version}/bin/python -m pip install --upgrade scikit-build-core

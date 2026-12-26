@@ -111,7 +111,7 @@ print(s.getStrategies())
 print(s.getWeights())
 
 # Sample strategy (probabilistic)
-s = m.parseStrategy('sample F:Float := bernoulli(0.4) in swap[P <- F:Float == 1.0]')
+s = m.parseStrategy('sample B:Bool := bernoulli(0.4) in swap[P <- B:Bool]')
 print(s.getVariable(), s.getStrategy())
 print(s.getDistributionName(), s.getArguments())
 

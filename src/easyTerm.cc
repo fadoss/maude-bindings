@@ -811,7 +811,7 @@ EasySubstitution::find(const char* name, Sort* sort) const {
 EasyTerm*
 EasySubstitution::instantiate(EasyTerm* term) const {
 	EasyTerm* result = new EasyTerm(term->getDag());
-	NarrowingVariableInfo vinfo;
+	NarrowingVariableInfo vinfo(0);
 
 	DagNode* dag = result->getDag();
 
